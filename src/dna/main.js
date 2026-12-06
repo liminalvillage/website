@@ -7,6 +7,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { GENES, FRAMEWORKS, GUIDES, THRESHOLDS } from './content.js';
+import { GUIDE_PHOTOS } from './guide-photos.js';
 import './dna.css';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -236,6 +237,7 @@ let opener = null;
 
 const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const geneColor = (g) => g.style.getPropertyValue('--g').trim();
+const initials = (name) => name.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).map((w) => w[0].toUpperCase()).slice(0, 2).join('');
 const isExternal = (href) => /^https?:/.test(href);
 const linkItem = (l) =>
   `<li><a href="${esc(l.href)}"${isExternal(l.href) ? ' target="_blank" rel="noopener"' : ''}><i class="fa-solid ${esc(l.icon || 'fa-arrow-up-right-from-square')}"></i>${esc(l.label)}<span class="go">${isExternal(l.href) ? '↗' : '→'}</span></a></li>`;
@@ -320,18 +322,30 @@ function openFramework(id, from) {
 function openGuide(id, from) {
   const gd = GUIDES[id];
   if (!gd) return;
+  const photo = GUIDE_PHOTOS[id];
   const lineage = document.getElementById('lineage');
   const thresholds = [...document.querySelectorAll('#thresholds .allele')].filter((c) => c.querySelector(`[data-guide="${id}"]`));
   const fws = Object.entries(FRAMEWORKS).filter(([, f]) => f.guides?.includes(id));
   drawerBody.innerHTML = `
     <div class="origin">Guide · ${esc(gd.dimension)}${gd.movement ? ` · ${esc(gd.movement)}` : ''}</div>
-    <h2 id="drawer-title">${esc(gd.name)}</h2>
-    ${gd.work ? `<p class="work">${esc(gd.work)}</p>` : ''}
-    <p class="lede">${esc(gd.note)}</p>
+    <div class="guide-head">
+      ${photo ? `<img class="portrait" src="${esc(photo.src)}" alt="Portrait of ${esc(gd.name)}" loading="lazy">` : `<span class="portrait initials" aria-hidden="true">${esc(initials(gd.name))}</span>`}
+      <div>
+        <h2 id="drawer-title">${esc(gd.name)}</h2>
+        ${gd.life ? `<p class="life">${esc(gd.life)}</p>` : ''}
+        ${gd.work ? `<p class="work">${esc(gd.work)}</p>` : ''}
+      </div>
+    </div>
+    ${gd.about ? `<p class="lede">${esc(gd.about)}</p>` : ''}
+    ${gd.values?.length ? `<h4>What they stand for</h4><div class="steps-row">${gd.values.map((v) => `<span>${esc(v)}</span>`).join('')}</div>` : ''}
+    <h4>Why they are in our constellation</h4>
+    <p class="why">${esc(gd.note)}</p>
+    ${gd.quotes?.length ? `<h4>In their words</h4>${gd.quotes.map((q) => `<blockquote class="g-quote"><p>“${esc(q.text)}”</p>${q.source ? `<cite>${esc(q.source)}</cite>` : ''}</blockquote>`).join('')}` : ''}
     ${gd.question ? `<h4>A question we put to them</h4><p class="challenge">${esc(gd.question)}</p>` : ''}
     ${thresholds.length ? `<h4>On the thresholds</h4><ul class="d-list">${thresholds.map((c) => `<li><button type="button" data-scroll="${c.id}"><i class="fa-solid fa-grip-lines-vertical"></i>${esc(titleOf(c))}<span class="go">↓</span></button></li>`).join('')}</ul>` : ''}
     ${fws.length ? `<h4>In our frameworks</h4><div class="d-chips">${fws.map(([fid, f]) => `<button type="button" data-fw="${fid}">${esc(f.title)}</button>`).join('')}</div>` : ''}
     ${gd.links?.length ? `<h4>Read more</h4><ul class="d-list">${gd.links.map(linkItem).join('')}</ul>` : ''}
+    ${photo ? `<p class="credit">Portrait: <a href="${esc(photo.source)}" target="_blank" rel="noopener">${esc(photo.credit)}, ${esc(photo.license)}</a>, via Wikimedia Commons</p>` : ''}
     <p class="nogurus">No gurus, no unquestionable truths: our guides are there to be challenged.</p>
     <ul class="d-list"><li><button type="button" data-gene-id="lineage"><i class="fa-solid fa-dna"></i>Gene 03 · Lineage</button></li></ul>`;
   delete drawerBody.dataset.gene;
@@ -437,6 +451,15 @@ if (deepGuide && GUIDES[deepGuide]) {
   openGuide(deepGuide, at);
 }
 
+// /dna#th-<id> (linked from the homepage): open that threshold's panel over its card.
+const deepThreshold = location.hash.match(/^#th-([\w-]+)$/)?.[1];
+const thCard = deepThreshold && THRESHOLDS[deepThreshold] && document.getElementById(`th-${deepThreshold}`);
+if (thCard) {
+  if (lenis) lenis.scrollTo(thCard, { offset: -30, immediate: true });
+  else thCard.scrollIntoView();
+  openThreshold(thCard, thCard);
+}
+
 // Structured data for search engines and AI crawlers that execute JS.
 // (Non-JS crawlers get the summary from /llms.txt.)
 const ldTag = document.createElement('script');
@@ -453,7 +476,7 @@ ldTag.textContent = JSON.stringify({
     name: 'Liminal Village',
     url: 'https://liminalvillage.com/',
     foundingDate: '2018',
-    slogan: 'A living laboratory for a regenerative civilization',
+    slogan: 'The living lab for the eco-civilization',
     sameAs: ['https://docs.liminalvillage.com/'],
   },
 });

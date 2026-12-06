@@ -73,8 +73,8 @@
       <p class="eyebrow">Co-living &amp; co-creation · Marche, Italy</p>
       <h1>Liminal Village</h1>
       <p class="tagline">
-        An open-source eco-tech hub in the hills of central Italy, where people come together to
-        co-create the future they want to live in, one lunar cycle at a time.
+        The living lab for the eco-civilization: an open-source village in the hills of central Italy where
+        people try out the future they want to live in, one lunar cycle at a time.
       </p>
       <div class="actions">
         <a class="btn light" href="/apply">Apply to visit</a>

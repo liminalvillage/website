@@ -1,6 +1,6 @@
 # Liminal Village Website
 
-A modern, responsive website for Liminal Village - an open source innovation eco-tech hub in the center of Italy.
+A modern, responsive website for Liminal Village - the living lab for the eco-civilization, an open-source village in the center of Italy.
 
 ## 🚀 Built With
 
@@ -159,6 +159,10 @@ where Holosphere lives. The pages import it and the functions get it through
   Accepted / Declined, leave comments for each other, reply, delete, export CSV,
   and retry the hand-off to Holons. Same password and session as the services
   admin (`netlify/lib/admin.mjs`).
+- Back up every application with `npm run export:applications`
+  (`scripts/export-applications.mjs`, needs the Netlify CLI logged in and
+  linked). It writes `backups/applications-<date>.json`, which is gitignored
+  and readable only by you: it holds applicants' personal data.
 
 ## 🌙 Lunations page (`/lunations`) and homepage timer
 

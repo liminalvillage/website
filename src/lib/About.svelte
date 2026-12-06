@@ -1,4 +1,9 @@
 <script>
+  import { THRESHOLDS } from '../dna/content.js';
+
+  // The thresholds of /dna (Gene 02); each opens its panel there.
+  const thresholds = Object.entries(THRESHOLDS).map(([id, t]) => ({ id, a: t.a.name, b: t.b.name }));
+
   const pillars = [
     {
       n: '01',
@@ -33,12 +38,27 @@
           <a href="https://www.gameb.wiki/index.php?title=Game_B" target="_blank" rel="noopener">Game B</a>.
         </p>
         <p class="muted">
-          We use natural cycles to guide progress and experiment with “upgrading the operating system of
-          society”: moving from scarcity-based markets towards access abundance.
+          We are a <strong>living lab for the eco-civilization</strong>. The future isn’t settled: the risks are
+          real, and so is the chance to do better. So we test new ways to live, here and now, in how we grow food,
+          make decisions, use technology and share what we have. Natural cycles set our pace as we move from
+          scarcity-based markets towards access abundance, and we share what works openly so other places can
+          make it their own. As a <strong>vibe-coding village</strong>, we teach and invite people to automate systems
+          together, and to join them into ecosystems that share resources and rewards.
         </p>
         <a class="more" href="/dna">Why we exist and how we live together: our DNA →</a>
       </div>
     </div>
+
+    <h3 class="sub">The thresholds we live on</h3>
+    <ul class="thresholds">
+      {#each thresholds as t}
+        <li><a href="/dna#th-{t.id}">{t.a} <em>&amp;</em> {t.b}</a></li>
+      {/each}
+    </ul>
+    <p class="th-note">
+      We don’t pick a side of old divides; we work in the space between them, where something new can emerge.
+      <a class="more" href="/dna#thresholds">Explore the thresholds →</a>
+    </p>
 
     <h3 class="sub">Every visitor works on three levels</h3>
     <ol class="pillars">
@@ -72,6 +92,7 @@
     align-items: start;
   }
   .intro .lead a { color: var(--gold-dark); border-bottom: 1px solid currentColor; }
+  .intro .muted strong { color: var(--text); font-weight: 600; }
   .intro .muted { margin: 18px 0 26px; }
 
   .sub {
@@ -82,6 +103,21 @@
     text-transform: uppercase;
     color: var(--muted);
   }
+  .thresholds { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .thresholds a {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: var(--display, 'Cormorant Garamond', serif);
+    font-size: 19px;
+    color: var(--text);
+    transition: border-color 0.3s, color 0.3s, background 0.3s;
+  }
+  .thresholds a em { color: var(--gold-dark); font-style: italic; }
+  .thresholds a:hover { border-color: var(--gold); color: var(--gold-dark); }
+  .th-note { margin-top: 18px; max-width: 640px; color: var(--muted); font-size: 15px; }
+  .th-note .more { margin-left: 4px; }
   .pillars {
     list-style: none;
     display: grid;

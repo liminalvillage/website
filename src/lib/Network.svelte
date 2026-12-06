@@ -19,7 +19,8 @@
           <a href="https://regenerativa.earth" target="_blank" rel="noopener">ReGenerativa</a>, a network of
           interdependent communities in central Italy and beyond. Every site shares the same open frameworks,
           the same lunar calendar and a common pool of quests, so people, skills and resources can move to
-          wherever they are needed. Anyone can start a new node in their own bioregion.
+          wherever they are needed. Anyone can start a new node in their own
+          bioregion and find the answers that fit it.
         </p>
       </div>
     </div>
