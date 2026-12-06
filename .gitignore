@@ -32,3 +32,6 @@ deno.lock
 # Local only: Claude worktrees, and Holons backups (contain participants' personal data)
 .claude/worktrees/
 scripts/lunation-events/backup-*.json
+
+# Local exports of Netlify Blobs (applicants' personal data): npm run export:applications
+backups/
