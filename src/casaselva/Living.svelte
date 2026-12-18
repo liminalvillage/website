@@ -1,5 +1,9 @@
+<script>
+  import { lazyBg } from './lazyBg.js'
+</script>
+
 <section id="cs-living" class="living">
-  <div class="parallax" style="background-image: url('/images/casaselva/8.jpeg');">
+  <div class="parallax" use:lazyBg={'/images/casaselva/8.webp'}>
     <div class="parallax-overlay"></div>
     <div class="parallax-content">
       <p class="quote">
@@ -50,7 +54,7 @@
           Casa Selva is designed to be rooted in collective care and resilient beyond any one individual. It is intended as a living inheritance for future generations.
         </p>
       </div>
-      <div class="inheritance-image" style="background-image: url('/images/casaselva/6.jpeg');"></div>
+      <div class="inheritance-image" use:lazyBg={'/images/casaselva/6.webp'}></div>
     </div>
   </div>
 </section>

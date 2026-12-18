@@ -21,6 +21,13 @@ const site = host.includes('casaselva')
 async function boot() {
   if (site === 'casaselva') {
     document.documentElement.setAttribute('data-site', 'casaselva')
+    // Start the hero photo now, in parallel with the app code, not after it.
+    const preload = document.createElement('link')
+    preload.rel = 'preload'
+    preload.as = 'image'
+    preload.href = '/images/casaselva/1.webp'
+    preload.fetchPriority = 'high'
+    document.head.appendChild(preload)
     document.title = 'Casa Selva — A living school for becoming more fully human'
     setMeta('description',
       'Casa Selva — a living school for becoming more fully human. A regenerative hub in the mountains near Ascoli Piceno, Italy, supporting inner work, relational depth, and stewardship of the land.')
@@ -115,5 +122,32 @@ function setMeta(name, content) {
   tag.setAttribute('content', content)
 }
 
-export default boot()
+// After a new deploy, a page loaded from the previous one can ask for code
+// files that no longer exist, and would stay blank. Reload once to get the
+// current version; the session flag stops a reload loop if it still fails.
+const RELOAD_FLAG = 'reloaded-after-deploy'
+function reloadOnce() {
+  try {
+    if (sessionStorage.getItem(RELOAD_FLAG)) return
+    sessionStorage.setItem(RELOAD_FLAG, '1')
+  } catch {
+    return
+  }
+  window.location.reload()
+}
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault()
+  reloadOnce()
+})
+
+export default boot().then(
+  (app) => {
+    try { sessionStorage.removeItem(RELOAD_FLAG) } catch {}
+    return app
+  },
+  (err) => {
+    console.error(err)
+    reloadOnce()
+  },
+)
 

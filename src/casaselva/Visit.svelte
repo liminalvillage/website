@@ -1,4 +1,8 @@
-<section id="cs-visit" class="visit">
+<script>
+  import { lazyBg } from './lazyBg.js'
+</script>
+
+<section id="cs-visit" class="visit" use:lazyBg={{ src: '/images/casaselva/5.webp', overlay: 'linear-gradient(135deg, rgba(59, 66, 54, 0.9), rgba(74, 107, 74, 0.85))' }}>
   <div class="inner">
     <div class="container">
       <p class="eyebrow">Visit</p>
@@ -54,9 +58,7 @@
     padding: 0;
     background: var(--cs-bark);
     color: #fff;
-    background-image:
-      linear-gradient(135deg, rgba(59, 66, 54, 0.9), rgba(74, 107, 74, 0.85)),
-      url('/images/casaselva/5.jpeg');
+    background-image: linear-gradient(135deg, rgba(59, 66, 54, 0.9), rgba(74, 107, 74, 0.85));
     background-size: cover;
     background-position: center;
   }

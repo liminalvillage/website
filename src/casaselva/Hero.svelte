@@ -19,7 +19,7 @@
     position: relative;
     width: 100%;
     min-height: 100vh;
-    background-image: url('/images/casaselva/1.jpeg');
+    background-image: url('/images/casaselva/1.webp');
     background-position: center top;
     background-size: cover;
     background-attachment: fixed;
