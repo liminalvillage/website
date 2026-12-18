@@ -19,3 +19,17 @@
   for = "/.well-known/apple-app-site-association"
   [headers.values]
     Content-Type = "application/json"
+
+# The same for Android: /.well-known/assetlinks.json names the KronOS app and
+# the certificate it is signed with (passkeys, and the link it returns over
+# after signing in). Add the release certificate's SHA-256 beside the debug
+# one when the Play signing key exists.
+
+# The apps' return address carries a one-time sign-in code: keep it out of
+# caches and referrers.
+[[headers]]
+  for = "/app/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"

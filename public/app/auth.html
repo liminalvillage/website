@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Back to the app</title>
+    <!--
+      Where the KronOS and KairOS phone apps return after signing in with
+      Holons ID (/app/kronos/auth, /app/kairos/auth: see _redirects).
+
+      This page is rarely seen. The iPhone's sign-in sheet takes the address
+      before it loads, and Android hands it to the app (App Links,
+      /.well-known/assetlinks.json). It shows only when Android kept the
+      link in the browser tab: then one tap hands it over, addressed to the
+      app's package and to nothing else. The code in the address is useless
+      by itself (it opens once, within two minutes, and only for the app
+      that asked), and nothing here sends it anywhere.
+    -->
+    <style>
+      :root { color-scheme: light dark; --paper: #f7f4ec; --ink: #1d2a2a; --teal: #0e6b66; }
+      @media (prefers-color-scheme: dark) { :root { --paper: #14201f; --ink: #e9efe9; --teal: #6cc7bf; } }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+        background: var(--paper); color: var(--ink);
+        font: 17px/1.5 ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+      }
+      main { max-width: 22rem; text-align: center; }
+      h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .5rem; font-weight: 650; }
+      p { margin: 0 0 1.5rem; opacity: .8; }
+      a.go {
+        display: inline-block; padding: .8rem 1.4rem; border-radius: 999px;
+        background: var(--teal); color: var(--paper); text-decoration: none; font-weight: 600;
+      }
+      a.go:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+      [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="title">You're signed in</h1>
+      <p id="say">Go back to the app to finish.</p>
+      <a id="go" class="go" hidden>Back to the app</a>
+    </main>
+    <script>
+      (function () {
+        var APPS = {
+          kronos: { name: "KronOS", pkg: "it.rigenerativa.kronos" },
+          kairos: { name: "KairOS", pkg: "it.rigenerativa.kairos" },
+        };
+        var TEXT = {
+          en: { ok: "You're signed in", no: "Sign-in didn't finish", say: "Go back to %s to finish.", again: "Go back to %s and try again.", go: "Back to %s", other: "Open %s on the phone where you were signing in." },
+          it: { ok: "Accesso fatto", no: "L'accesso non è riuscito", say: "Torna a %s per finire.", again: "Torna a %s e riprova.", go: "Torna a %s", other: "Apri %s sul telefono da cui stavi accedendo." },
+          es: { ok: "Has accedido", no: "No se pudo acceder", say: "Vuelve a %s para terminar.", again: "Vuelve a %s y prueba de nuevo.", go: "Volver a %s", other: "Abre %s en el teléfono desde el que estabas accediendo." },
+        };
+        var m = /^\/app\/([a-z]+)\/auth\/?$/.exec(location.pathname);
+        var app = m && APPS[m[1]];
+        if (!app) return;
+        var lang = (navigator.language || "en").slice(0, 2);
+        var t = TEXT[lang] || TEXT.en;
+        document.documentElement.lang = TEXT[lang] ? lang : "en";
+        var q = new URLSearchParams(location.search);
+        var f = function (s) { return s.replace("%s", app.name); };
+        document.title = f(t.go);
+        document.getElementById("title").textContent = q.get("error") ? t.no : t.ok;
+        var say = document.getElementById("say");
+        var go = document.getElementById("go");
+        if (/Android/.test(navigator.userAgent) && q.get("state")) {
+          say.textContent = f(q.get("error") ? t.again : t.say);
+          go.textContent = f(t.go);
+          // The same address, handed to that package only.
+          go.href = "intent://" + location.host + location.pathname + location.search +
+            "#Intent;scheme=https;package=" + app.pkg + ";end";
+          go.hidden = false;
+        } else {
+          say.textContent = f(t.other);
+        }
+      })();
+    </script>
+  </body>
+</html>

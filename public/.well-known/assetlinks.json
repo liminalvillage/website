@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds",
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "it.rigenerativa.kronos",
+      "sha256_cert_fingerprints": [
+        "E8:E5:28:73:C6:5A:DA:93:48:C3:A3:22:F6:2B:4B:62:0D:FB:7F:51:05:39:C6:9D:D4:C6:AD:9B:63:22:EE:93"
+      ]
+    }
+  }
+]
