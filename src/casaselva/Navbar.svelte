@@ -28,7 +28,7 @@
 <nav class="nav" class:scrolled>
   <div class="nav-inner">
     <a href="#cs-top" class="brand" on:click={() => (mobileMenuOpen = false)}>
-      <img src="/images/casaselva/venus-logo.png" alt="Casa Selva" class="brand-logo" />
+      <img src="/images/casaselva/venus-logo.webp" width="96" height="96" alt="Casa Selva" class="brand-logo" />
       <span class="brand-text">Casa Selva</span>
     </a>
 
