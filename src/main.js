@@ -21,13 +21,6 @@ const site = host.includes('casaselva')
 async function boot() {
   if (site === 'casaselva') {
     document.documentElement.setAttribute('data-site', 'casaselva')
-    // Start the hero photo now, in parallel with the app code, not after it.
-    const preload = document.createElement('link')
-    preload.rel = 'preload'
-    preload.as = 'image'
-    preload.href = '/images/casaselva/1.webp'
-    preload.fetchPriority = 'high'
-    document.head.appendChild(preload)
     document.title = 'Casa Selva — A living school for becoming more fully human'
     setMeta('description',
       'Casa Selva — a living school for becoming more fully human. A regenerative hub in the mountains near Ascoli Piceno, Italy, supporting inner work, relational depth, and stewardship of the land.')

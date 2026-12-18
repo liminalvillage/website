@@ -1,7 +1,3 @@
-<script>
-  import { lazyBg } from './lazyBg.js'
-</script>
-
 <section id="cs-place" class="place">
   <div class="container">
     <div class="grid">
@@ -28,21 +24,21 @@
       </div>
 
       <div class="images">
-        <div class="img-tile tile-a" use:lazyBg={'/images/casaselva/19.webp'}></div>
-        <div class="img-tile tile-b" use:lazyBg={'/images/casaselva/4.webp'}></div>
-        <div class="img-tile tile-c" use:lazyBg={'/images/casaselva/20.webp'}></div>
+        <div class="img-tile tile-a" style="background-image: url('/images/casaselva/19.jpeg');"></div>
+        <div class="img-tile tile-b" style="background-image: url('/images/casaselva/4.jpeg');"></div>
+        <div class="img-tile tile-c" style="background-image: url('/images/casaselva/20.jpeg');"></div>
       </div>
     </div>
 
     <div class="gallery">
-      <div class="gallery-tile" use:lazyBg={'/images/casaselva/14.webp'}></div>
-      <div class="gallery-tile" use:lazyBg={'/images/casaselva/3.webp'}></div>
-      <div class="gallery-tile" use:lazyBg={'/images/casaselva/17.webp'}></div>
-      <div class="gallery-tile" use:lazyBg={'/images/casaselva/5.webp'}></div>
-      <div class="gallery-tile" use:lazyBg={'/images/casaselva/18.webp'}></div>
-      <div class="gallery-tile" use:lazyBg={'/images/casaselva/11.webp'}></div>
-      <div class="gallery-tile" use:lazyBg={'/images/casaselva/7.webp'}></div>
-      <div class="gallery-tile" use:lazyBg={'/images/casaselva/2.webp'}></div>
+      <div class="gallery-tile" style="background-image: url('/images/casaselva/14.jpeg');"></div>
+      <div class="gallery-tile" style="background-image: url('/images/casaselva/3.jpeg');"></div>
+      <div class="gallery-tile" style="background-image: url('/images/casaselva/17.jpeg');"></div>
+      <div class="gallery-tile" style="background-image: url('/images/casaselva/5.jpeg');"></div>
+      <div class="gallery-tile" style="background-image: url('/images/casaselva/18.jpeg');"></div>
+      <div class="gallery-tile" style="background-image: url('/images/casaselva/11.jpeg');"></div>
+      <div class="gallery-tile" style="background-image: url('/images/casaselva/7.jpeg');"></div>
+      <div class="gallery-tile" style="background-image: url('/images/casaselva/2.jpeg');"></div>
     </div>
   </div>
 </section>

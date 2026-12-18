@@ -8,7 +8,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <p class="brand"><img src="/images/casaselva/venus-logo.webp" width="96" height="96" alt="" class="footer-logo" /> Casa Selva</p>
+        <p class="brand"><img src="/images/casaselva/venus-logo.png" alt="" class="footer-logo" /> Casa Selva</p>
         <p class="tag">A sanctuary for conscious ways of being human</p>
         <p class="tag">Supporting the rise of a new humanity</p>
       </div>

@@ -1,7 +1,3 @@
-<script>
-  let playing = $state(false)
-</script>
-
 <section id="cs-network" class="network">
   <div class="container">
     <div class="section-heading">
@@ -52,20 +48,15 @@
         Casa Selva weaves with local initiatives, strengthening bioregional resilience, with the aim of becoming a living ecosystem that grows through uncertainty and supports human development.
       </p>
       <div class="video-container">
-        {#if playing}
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/XdhPXocPf9g?autoplay=1"
-            title="RegenerativeHubs Network 2030 Vision"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        {:else}
-          <button class="video-facade" type="button" onclick={() => (playing = true)} aria-label="Play video: RegenerativeHubs Network 2030 Vision">
-            <img src="https://i.ytimg.com/vi/XdhPXocPf9g/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360" />
-            <span class="play" aria-hidden="true"></span>
-          </button>
-        {/if}
+        <iframe
+          width="560"
+          height="315"
+          src="https://www.youtube.com/embed/XdhPXocPf9g"
+          title="RegenerativeHubs Network 2030 Vision"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
       </div>
     </div>
   </div>
@@ -251,54 +242,6 @@
     width: 100%;
     height: 100%;
     border-radius: 8px;
-  }
-
-  .video-facade {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    border: 0;
-    border-radius: 8px;
-    overflow: hidden;
-    cursor: pointer;
-    background: #000;
-  }
-
-  .video-facade img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .video-facade .play {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 68px;
-    height: 48px;
-    transform: translate(-50%, -50%);
-    background: rgba(33, 33, 33, 0.8);
-    border-radius: 12px;
-    transition: background 0.2s ease;
-  }
-
-  .video-facade .play::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 54%;
-    transform: translate(-50%, -50%);
-    border-style: solid;
-    border-width: 10px 0 10px 18px;
-    border-color: transparent transparent transparent #fff;
-  }
-
-  .video-facade:hover .play,
-  .video-facade:focus-visible .play {
-    background: #f00;
   }
 
   .bioregion-footer {

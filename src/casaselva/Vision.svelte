@@ -13,7 +13,7 @@
 
     <div class="pulls">
       <div class="pull">
-        <img src="/images/casaselva/venus-logo.webp" width="96" height="96" alt="" class="pull-mark-img" />
+        <img src="/images/casaselva/venus-logo.png" alt="" class="pull-mark-img" />
         <p>
           "A place where mutual accountability turns inner work into visible change, expressed as an embodied, regenerative upward spiral."
         </p>
@@ -38,7 +38,7 @@
     transform: translate(-50%, -50%);
     width: 504px;
     height: 403px;
-    background-image: url('/images/casaselva/sacred-geometry.webp');
+    background-image: url('/images/casaselva/sacred-geometry.png');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
